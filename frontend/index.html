@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Connect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-mark">CC</span>
+            <span>Campus Connect</span>
+        </div>
+        <button class="menu-button" id="menu-button" type="button">Menu</button>
+        <nav class="navigation" id="navigation" aria-label="Main navigation">
+            <a href="#dashboard">Dashboard</a>
+            <a href="#register">Register</a>
+            <a href="#directory">Directory</a>
+            <a href="#matching">Matches</a>
+            <a href="#requests">Requests</a>
+        </nav>
+    </header>
+
+    <main class="page">
+        <section class="hero" id="dashboard">
+            <div>
+                <p class="eyebrow">Student networking dashboard</p>
+                <h1>Welcome to Campus Connect</h1>
+                <p class="hero-text">
+                    Find students with similar skills and interests, then build
+                    useful campus connections.
+                </p>
+            </div>
+            <div class="prototype-note">
+                <strong>Frontend prototype</strong>
+                <span>This page uses browser localStorage only.</span>
+            </div>
+        </section>
+
+        <section class="stats-grid" aria-label="Campus Connect summary">
+            <article class="stat-card">
+                <span class="stat-label">Registered students</span>
+                <strong class="stat-value" id="student-count">0</strong>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Pending requests</span>
+                <strong class="stat-value" id="pending-count">0</strong>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Accepted connections</span>
+                <strong class="stat-value" id="accepted-count">0</strong>
+            </article>
+        </section>
+
+        <section class="quick-links">
+            <div>
+                <p class="eyebrow">Quick actions</p>
+                <h2>What would you like to do?</h2>
+            </div>
+            <div class="quick-link-list">
+                <a class="button button-light" href="#register">Register a student</a>
+                <a class="button button-light" href="#directory">Browse directory</a>
+                <a class="button button-light" href="#matching">See sample matches</a>
+            </div>
+        </section>
+
+        <section class="content-section" id="register">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Get started</p>
+                    <h2>Student Registration</h2>
+                </div>
+                <p class="section-description">Add a profile to this browser prototype.</p>
+            </div>
+            <form class="card form-card" id="registration-form">
+                <div class="form-grid">
+                    <label>
+                        Full Name
+                        <input id="full-name" type="text" required>
+                    </label>
+                    <label>
+                        Student ID
+                        <input id="student-id" type="text" required>
+                    </label>
+                    <label>
+                        Branch / Department
+                        <input id="department" type="text" required>
+                    </label>
+                    <label>
+                        Year of Study
+                        <select id="year" required>
+                            <option value="">Select year</option>
+                            <option value="1">Year 1</option>
+                            <option value="2">Year 2</option>
+                            <option value="3">Year 3</option>
+                            <option value="4">Year 4</option>
+                        </select>
+                    </label>
+                    <label>
+                        Skills
+                        <input id="skills" type="text" placeholder="C++, Design, Writing" required>
+                        <small>Separate multiple items with commas.</small>
+                    </label>
+                    <label>
+                        Interests
+                        <input id="interests" type="text" placeholder="Music, Sports, Reading" required>
+                        <small>Separate multiple items with commas.</small>
+                    </label>
+                    <label class="full-width">
+                        Short Introduction
+                        <textarea id="introduction" rows="3" placeholder="Tell other students a little about yourself." required></textarea>
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <button class="button button-primary" type="submit">Register Student</button>
+                    <p class="form-message" id="registration-message" role="status"></p>
+                </div>
+            </form>
+        </section>
+
+        <section class="content-section" id="directory">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Explore campus</p>
+                    <h2>Student Directory</h2>
+                </div>
+                <p class="section-description">Search by name, ID, skills, or interests.</p>
+            </div>
+            <div class="search-row">
+                <label class="search-label" for="directory-search">Search students</label>
+                <input id="directory-search" type="search" placeholder="Try “Robotics” or a student name">
+            </div>
+            <div class="student-grid" id="student-list"></div>
+        </section>
+
+        <section class="content-section" id="matching">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Demonstration only</p>
+                    <h2>Matching Results</h2>
+                </div>
+                <p class="section-description">
+                    A simple frontend demonstration, separate from the C++ matching engine.
+                </p>
+            </div>
+            <div class="matching-controls card">
+                <label for="match-student">Find sample matches for</label>
+                <select id="match-student"></select>
+                <p class="helper-text">
+                    Score = shared skills × 10 + shared interests × 5. This is not the C++ backend algorithm.
+                </p>
+            </div>
+            <div class="student-grid" id="match-list"></div>
+        </section>
+
+        <section class="content-section" id="requests">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Build connections</p>
+                    <h2>Connection Requests</h2>
+                </div>
+                <p class="section-description">Send and manage requests saved in this browser.</p>
+            </div>
+            <form class="card request-form" id="request-form">
+                <label for="request-sender">Sender</label>
+                <select id="request-sender" required></select>
+                <label for="request-receiver">Receiver</label>
+                <select id="request-receiver" required></select>
+                <button class="button button-primary" type="submit">Send Request</button>
+                <p class="form-message" id="request-message" role="status"></p>
+            </form>
+            <div class="request-list" id="request-list"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Campus Connect &middot; A simple local frontend prototype for the C++ project</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -129,22 +129,37 @@ std::vector<Student> CampusConnect::searchByTeachableSkill(
 
 bool CampusConnect::addDemoProfiles() {
     const std::size_t originalSize = students_.size();
+    const auto addDemoStudent =
+        [this](int studentId, const std::string& name,
+               const std::string& department, int year,
+               const std::vector<std::string>& teachableSkills,
+               const std::vector<std::string>& interests) {
+            Student student(std::to_string(studentId), name, department, year);
+            for (const std::string& skill : teachableSkills) {
+                student.addTeachableSkill(skill);
+            }
+            for (const std::string& interest : interests) {
+                student.addInterest(interest);
+            }
+            return addStudent(student);
+        };
+
     const bool addedAll =
-        registerStudent(1001, "Aarav Mehta", "Computer Science", 2,
-                        {"C++", "Algorithms"},
-                        {"Robotics", "Photography"}) &&
-        registerStudent(1002, "Diya Nair", "Information Technology", 3,
-                        {"UI Design", "Figma"},
-                        {"Reading", "Robotics"}) &&
-        registerStudent(1003, "Rohan Iyer", "Electrical Engineering", 1,
-                        {"Arduino", "Embedded Systems"},
-                        {"Music", "Cycling"}) &&
-        registerStudent(1004, "Ananya Das", "Mechanical Engineering", 4,
-                        {"3D Modeling", "CAD"},
-                        {"Robotics", "Volunteering"}) &&
-        registerStudent(1005, "Kabir Shah", "Business Administration", 2,
-                        {"Public Speaking", "Marketing"},
-                        {"Entrepreneurship", "Photography"});
+        addDemoStudent(1001, "Aarav Mehta", "Computer Science", 2,
+                       {"C++", "Algorithms"},
+                       {"Robotics", "Photography"}) &&
+        addDemoStudent(1002, "Diya Nair", "Information Technology", 3,
+                       {"UI Design", "Figma"},
+                       {"Reading", "Robotics"}) &&
+        addDemoStudent(1003, "Rohan Iyer", "Electrical Engineering", 1,
+                       {"Arduino", "Embedded Systems"},
+                       {"Music", "Cycling"}) &&
+        addDemoStudent(1004, "Ananya Das", "Mechanical Engineering", 4,
+                       {"3D Modeling", "CAD"},
+                       {"Robotics", "Volunteering"}) &&
+        addDemoStudent(1005, "Kabir Shah", "Business Administration", 2,
+                       {"Public Speaking", "Marketing"},
+                       {"Entrepreneurship", "Photography"});
 
     if (!addedAll) {
         students_.resize(originalSize);
